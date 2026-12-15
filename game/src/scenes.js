@@ -1,0 +1,210 @@
+// The twelve twin paintings of the Blink Atelier.
+//
+// Every painting is data: a palette, a backdrop kind the painter knows how to
+// stage, a handful of honest decorative props, and exactly eight differences.
+// A difference is one prop drawn with value `a` in the left twin and value `b`
+// in the right twin, so the two pictures can never drift apart anywhere else:
+// if it is not listed here, it is pixel-identical in both frames. The eight
+// kinds of change the atelier uses are named in `how` — vanished, appeared,
+// recoloured, moved, flipped, resized, re-lettered, relit.
+
+const D = (x, y, kind, a, b, how, label, r = 34) => ({ x, y, kind, a, b, how, label, r });
+const P = (kind, x, y, v, s = 1) => ({ kind, x, y, v, s });
+
+export const SCENES = [
+  {
+    id: 'harbour', name: 'Harbour at Dusk', sub: 'Painting I · oil on canvas',
+    backdrop: 'harbour',
+    pal: { sky: ['#2b1b4d', '#b84a6b', '#ffb36b'], far: '#4a2a5e', mid: '#33204d', ground: '#1d2b52', accent: '#ffd166' },
+    props: [P('person', 120, 392, '#e63946'), P('person', 452, 398, '#2a9d8f'), P('crate', 70, 412, '#8a5a33'), P('crate', 505, 416, '#a06a3a'), P('gull', 210, 84, '#ffffff'), P('gull', 360, 60, '#ffe8d6')],
+    diffs: [
+      D(96, 150, 'flag', '#e63946', '#2a9d8f', 'recoloured', 'the harbour flag changed colour'),
+      D(286, 96, 'moon', 1, 0.62, 'resized', 'the moon shrank'),
+      D(452, 178, 'lamp', 1, 0, 'relit', 'the pier lamp went out'),
+      D(168, 268, 'boat', 0, 46, 'moved', 'the little boat drifted right'),
+      D(392, 292, 'cat', 1, 0, 'vanished', 'the dock cat vanished'),
+      D(258, 352, 'sign', 'FISH', 'CAFE', 're-lettered', 'the stall sign was repainted'),
+      D(500, 330, 'balloons', 3, 5, 'appeared', 'two more balloons appeared'),
+      D(64, 300, 'flowers', '#ef476f', '#ffd166', 'recoloured', 'the planter flowers turned gold'),
+    ],
+  },
+  {
+    id: 'observatory', name: 'The Observatory', sub: 'Painting II · oil on canvas',
+    backdrop: 'observatory',
+    pal: { sky: ['#050914', '#12264d', '#274b73'], far: '#16283f', mid: '#0e1c30', ground: '#0a1626', accent: '#a8dadc' },
+    props: [P('pine', 60, 380, '#123524'), P('pine', 520, 386, '#0f2d20'), P('person', 300, 404, '#f4a261'), P('crate', 420, 420, '#5a4632'), P('star', 150, 70, '#ffffff'), P('star', 470, 52, '#ffe8a3')],
+    diffs: [
+      D(286, 118, 'telescope', -1, 1, 'flipped', 'the telescope swung the other way'),
+      D(110, 92, 'comet', 1, 0, 'vanished', 'the comet vanished'),
+      D(452, 84, 'moon', 0.8, 1.25, 'resized', 'the moon grew'),
+      D(168, 250, 'window', 1, 0, 'relit', 'the observatory window went dark'),
+      D(392, 330, 'cat', 0, 1, 'appeared', 'a cat appeared on the path'),
+      D(96, 348, 'sign', 'STARS', 'MOON', 're-lettered', 'the sign was repainted'),
+      D(500, 300, 'lamp', 1, 0, 'relit', 'the path lamp went out'),
+      D(258, 392, 'flowers', '#a8dadc', '#ef476f', 'recoloured', 'the night flowers turned pink'),
+    ],
+  },
+  {
+    id: 'winter', name: 'Winter Market', sub: 'Painting III · oil on canvas',
+    backdrop: 'winter',
+    pal: { sky: ['#1d3557', '#457b9d', '#a8dadc'], far: '#33506e', mid: '#27435f', ground: '#eef6fb', accent: '#e63946' },
+    props: [P('pine', 52, 360, '#1d4d33'), P('pine', 528, 366, '#17402b'), P('person', 200, 400, '#e63946'), P('person', 380, 404, '#457b9d'), P('crate', 300, 424, '#8a5a33')],
+    diffs: [
+      D(120, 210, 'snowman', 1, 0, 'vanished', 'the snowman vanished'),
+      D(452, 196, 'banner', '#e63946', '#2a9d8f', 'recoloured', 'the market banner changed colour'),
+      D(286, 120, 'star', 1, 1.7, 'resized', 'the market star grew'),
+      D(180, 316, 'stall', 'COCOA', 'PIES', 're-lettered', 'the stall sign was repainted'),
+      D(404, 330, 'cat', 1, 0, 'vanished', 'the market cat vanished'),
+      D(76, 300, 'lamp', 0, 1, 'relit', 'the street lamp lit up'),
+      D(500, 320, 'balloons', 4, 2, 'vanished', 'two balloons vanished'),
+      D(300, 396, 'flowers', '#e63946', '#ffd166', 'recoloured', 'the wreath flowers turned gold'),
+    ],
+  },
+  {
+    id: 'temple', name: 'Jungle Temple', sub: 'Painting IV · oil on canvas',
+    backdrop: 'temple',
+    pal: { sky: ['#0b3d2e', '#1b7a5a', '#b7e4c7'], far: '#14532d', mid: '#0f4028', ground: '#123524', accent: '#ffd166' },
+    props: [P('pine', 48, 350, '#0b3d2e'), P('pine', 530, 356, '#0a3325'), P('person', 286, 410, '#f4a261'), P('crate', 130, 424, '#6b4f2e'), P('gull', 420, 70, '#ffffff')],
+    diffs: [
+      D(286, 108, 'sun', 1, 0.6, 'resized', 'the sun shrank behind the temple'),
+      D(112, 180, 'flag', '#ffd166', '#e63946', 'recoloured', 'the temple flag changed colour'),
+      D(452, 220, 'bird', 1, 0, 'vanished', 'the toucan vanished'),
+      D(180, 300, 'torch', 1, 0, 'relit', 'the left torch went out'),
+      D(392, 300, 'torch', 0, 1, 'relit', 'the right torch lit up'),
+      D(96, 360, 'flowers', '#ef476f', '#ffd166', 'recoloured', 'the orchids turned gold'),
+      D(486, 372, 'cat', 0, 1, 'appeared', 'a jungle cat appeared'),
+      D(286, 352, 'sign', 'RUIN', 'GOLD', 're-lettered', 'the carved sign changed'),
+    ],
+  },
+  {
+    id: 'aquarium', name: 'The Aquarium', sub: 'Painting V · oil on canvas',
+    backdrop: 'aquarium',
+    pal: { sky: ['#023047', '#04668c', '#219ebc'], far: '#03506e', mid: '#02405c', ground: '#8ecae6', accent: '#ffb703' },
+    props: [P('shell', 90, 420, '#ffb4a2'), P('shell', 490, 424, '#ffcdb2'), P('star', 200, 90, '#caf0f8'), P('star', 400, 70, '#ade8f4')],
+    diffs: [
+      D(130, 140, 'fish', '#ffb703', '#ef476f', 'recoloured', 'the big fish changed colour'),
+      D(300, 110, 'turtle', 0, 52, 'moved', 'the turtle swam right'),
+      D(460, 160, 'fish', 1, 0, 'vanished', 'the striped fish vanished'),
+      D(190, 250, 'jelly', 1, 1.55, 'resized', 'the jellyfish grew'),
+      D(400, 270, 'seahorse', -1, 1, 'flipped', 'the seahorse turned around'),
+      D(96, 340, 'crab', 1, 0, 'vanished', 'the crab vanished'),
+      D(300, 360, 'chest', 0, 1, 'appeared', 'a treasure chest appeared'),
+      D(486, 350, 'flowers', '#ef476f', '#2a9d8f', 'recoloured', 'the coral turned teal'),
+    ],
+  },
+  {
+    id: 'clocktower', name: 'Clocktower Square', sub: 'Painting VI · oil on canvas',
+    backdrop: 'clocktower',
+    pal: { sky: ['#3a2e5c', '#7b5ea7', '#f2b880'], far: '#4a3a6b', mid: '#382b52', ground: '#2c2140', accent: '#ffd166' },
+    props: [P('person', 150, 402, '#2a9d8f'), P('person', 430, 406, '#e63946'), P('crate', 520, 420, '#6b4f2e'), P('gull', 120, 76, '#ffffff')],
+    diffs: [
+      D(286, 128, 'clock', '6:00', '9:00', 're-lettered', 'the clock hands moved'),
+      D(104, 200, 'flag', '#7b5ea7', '#ffd166', 'recoloured', 'the tower flag turned gold'),
+      D(468, 210, 'window', 1, 0, 'relit', 'the tower window went dark'),
+      D(170, 320, 'lamp', 1, 0, 'relit', 'the square lamp went out'),
+      D(404, 330, 'cat', 1, 0, 'vanished', 'the square cat vanished'),
+      D(76, 360, 'flowers', '#f2b880', '#ef476f', 'recoloured', 'the planter flowers turned pink'),
+      D(500, 352, 'balloons', 2, 5, 'appeared', 'three more balloons appeared'),
+      D(286, 392, 'sign', 'TIME', 'TEA!', 're-lettered', 'the kiosk sign was repainted'),
+    ],
+  },
+  {
+    id: 'greenhouse', name: 'The Glasshouse', sub: 'Painting VII · oil on canvas',
+    backdrop: 'greenhouse',
+    pal: { sky: ['#14532d', '#2d9d6b', '#d8f3dc'], far: '#1b6b4a', mid: '#14532d', ground: '#0f4028', accent: '#ffd166' },
+    props: [P('person', 286, 404, '#ffd166'), P('crate', 90, 420, '#8a5a33'), P('crate', 486, 420, '#a06a3a'), P('gull', 150, 80, '#ffffff')],
+    diffs: [
+      D(120, 170, 'butterfly', '#ef476f', '#4361ee', 'recoloured', 'the butterfly changed colour'),
+      D(452, 150, 'bird', 1, 0, 'vanished', 'the glasshouse bird vanished'),
+      D(286, 96, 'sun', 0.8, 1.3, 'resized', 'the sun grew over the glass'),
+      D(170, 300, 'fountain', 1, 0, 'relit', 'the fountain stopped'),
+      D(404, 312, 'cat', 0, 1, 'appeared', 'a cat appeared among the ferns'),
+      D(84, 360, 'flowers', '#ffd166', '#ef476f', 'recoloured', 'the tulips turned pink'),
+      D(492, 362, 'flowers', '#4361ee', '#ffd166', 'recoloured', 'the irises turned gold'),
+      D(286, 330, 'sign', 'FERN', 'ROSE', 're-lettered', 'the plant label changed'),
+    ],
+  },
+  {
+    id: 'festival', name: 'Moon Festival', sub: 'Painting VIII · oil on canvas',
+    backdrop: 'festival',
+    pal: { sky: ['#1b1035', '#4a1e5c', '#93335f'], far: '#2c1a4d', mid: '#201238', ground: '#170c2b', accent: '#ffd166' },
+    props: [P('person', 140, 402, '#e63946'), P('person', 440, 406, '#ffd166'), P('crate', 520, 422, '#6b4f2e'), P('star', 90, 60, '#ffffff'), P('star', 500, 48, '#ffe8a3')],
+    diffs: [
+      D(286, 92, 'moon', 1.2, 0.7, 'resized', 'the festival moon shrank'),
+      D(110, 190, 'lantern', '#e63946', '#ffd166', 'recoloured', 'the red lantern turned gold'),
+      D(462, 190, 'lantern', 1, 0, 'relit', 'the far lantern went out'),
+      D(186, 300, 'stall', 'MOCHI', 'RAMEN', 're-lettered', 'the stall sign was repainted'),
+      D(396, 316, 'cat', 1, 0, 'vanished', 'the festival cat vanished'),
+      D(76, 330, 'balloons', 3, 6, 'appeared', 'three more balloons appeared'),
+      D(500, 340, 'kite', -1, 1, 'flipped', 'the kite flipped in the wind'),
+      D(286, 392, 'flowers', '#ef476f', '#a8dadc', 'recoloured', 'the festival flowers turned blue'),
+    ],
+  },
+  {
+    id: 'caravan', name: 'Desert Caravan', sub: 'Painting IX · oil on canvas',
+    backdrop: 'desert',
+    pal: { sky: ['#7f4f24', '#dd8a3d', '#ffe0a3'], far: '#b07a3f', mid: '#96622f', ground: '#e9c46a', accent: '#9d0208' },
+    props: [P('person', 200, 398, '#9d0208'), P('person', 390, 402, '#264653'), P('crate', 90, 420, '#8a5a33'), P('gull', 460, 74, '#ffffff')],
+    diffs: [
+      D(110, 104, 'sun', 1, 1.5, 'resized', 'the desert sun grew'),
+      D(300, 300, 'camel', 0, -48, 'moved', 'the lead camel stepped left'),
+      D(468, 190, 'flag', '#9d0208', '#264653', 'recoloured', 'the caravan flag changed colour'),
+      D(150, 330, 'tent', '#e9c46a', '#bc6c25', 'recoloured', 'the tent canvas darkened'),
+      D(430, 350, 'cactus', 1, 0, 'vanished', 'the cactus vanished'),
+      D(76, 250, 'bird', 0, 1, 'appeared', 'a desert bird appeared'),
+      D(500, 330, 'lamp', 0, 1, 'relit', 'the caravan lamp lit up'),
+      D(286, 396, 'sign', 'OASIS', 'DUNES', 're-lettered', 'the route sign was repainted'),
+    ],
+  },
+  {
+    id: 'lighthouse', name: 'The Lighthouse', sub: 'Painting X · oil on canvas',
+    backdrop: 'lighthouse',
+    pal: { sky: ['#0d1b3e', '#274b73', '#7fb3d5'], far: '#1b3555', mid: '#12263f', ground: '#0e2a47', accent: '#ffd166' },
+    props: [P('person', 150, 400, '#ffd166'), P('crate', 500, 420, '#6b4f2e'), P('gull', 120, 80, '#ffffff'), P('gull', 470, 64, '#ffe8d6')],
+    diffs: [
+      D(286, 110, 'beam', 1, 0, 'relit', 'the lighthouse beam went out'),
+      D(104, 120, 'moon', 0.7, 1.15, 'resized', 'the moon grew'),
+      D(462, 240, 'boat', 0, -52, 'moved', 'the fishing boat drifted left'),
+      D(160, 300, 'cat', 1, 0, 'vanished', 'the harbour cat vanished'),
+      D(404, 330, 'lamp', 1, 0, 'relit', 'the cliff lamp went out'),
+      D(76, 360, 'flowers', '#a8dadc', '#ef476f', 'recoloured', 'the cliff flowers turned pink'),
+      D(500, 360, 'flag', '#e63946', '#ffd166', 'recoloured', 'the signal flag turned gold'),
+      D(286, 392, 'sign', 'PORT', 'PIER', 're-lettered', 'the port sign was repainted'),
+    ],
+  },
+  {
+    id: 'bakery', name: 'Bakery Row', sub: 'Painting XI · oil on canvas',
+    backdrop: 'bakery',
+    pal: { sky: ['#5c374c', '#b56576', '#f2c49b'], far: '#6d4356', mid: '#52303f', ground: '#3d2430', accent: '#ffd166' },
+    props: [P('person', 180, 402, '#2a9d8f'), P('person', 410, 406, '#e63946'), P('crate', 70, 420, '#8a5a33'), P('gull', 470, 72, '#ffffff')],
+    diffs: [
+      D(150, 230, 'stall', 'BREAD', 'CAKES', 're-lettered', 'the bakery sign was repainted'),
+      D(430, 210, 'awning', '#e63946', '#2a9d8f', 'recoloured', 'the awning changed colour'),
+      D(286, 110, 'clock', '7:00', '4:00', 're-lettered', 'the street clock moved'),
+      D(96, 330, 'cat', 1, 0, 'vanished', 'the bakery cat vanished'),
+      D(486, 330, 'lamp', 0, 1, 'relit', 'the street lamp lit up'),
+      D(286, 320, 'balloons', 5, 2, 'vanished', 'three balloons vanished'),
+      D(180, 392, 'flowers', '#ef476f', '#ffd166', 'recoloured', 'the window flowers turned gold'),
+      D(404, 392, 'bicycle', -1, 1, 'flipped', 'the bicycle turned around'),
+    ],
+  },
+  {
+    id: 'skygarden', name: 'Sky Garden', sub: 'Painting XII · oil on canvas',
+    backdrop: 'skygarden',
+    pal: { sky: ['#2a1a5e', '#6d4aa0', '#f7a8b8'], far: '#4a3578', mid: '#37265c', ground: '#5c8a4d', accent: '#ffd166' },
+    props: [P('person', 286, 400, '#ffffff'), P('crate', 96, 420, '#6b4f2e'), P('star', 120, 62, '#ffffff'), P('star', 470, 54, '#ffe8a3'), P('gull', 380, 96, '#ffffff')],
+    diffs: [
+      D(110, 140, 'kite', -1, 1, 'flipped', 'the kite flipped in the sky'),
+      D(286, 88, 'moon', 1, 0.55, 'resized', 'the moon shrank'),
+      D(462, 150, 'butterfly', '#ffd166', '#ef476f', 'recoloured', 'the butterfly changed colour'),
+      D(170, 290, 'fountain', 0, 1, 'relit', 'the sky fountain started'),
+      D(404, 300, 'cat', 1, 0, 'vanished', 'the garden cat vanished'),
+      D(84, 356, 'flowers', '#f7a8b8', '#ffd166', 'recoloured', 'the roses turned gold'),
+      D(492, 356, 'lamp', 1, 0, 'relit', 'the garden lamp went out'),
+      D(286, 352, 'sign', 'SKY', 'STAR', 're-lettered', 'the garden sign was repainted'),
+    ],
+  },
+];
+
+export const DIFF_KINDS = ['vanished', 'appeared', 'recoloured', 'moved', 'flipped', 'resized', 're-lettered', 'relit'];
+export const TOTAL_DIFFS = SCENES.reduce((n, s) => n + s.diffs.length, 0);
